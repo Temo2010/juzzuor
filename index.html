@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juzuoor - Premium Dates</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+   /* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Playfair Display", serif;
+}
+
+body {
+  background-color: #fafaf5;
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Hero Section (DO NOT CHANGE THIS SECTION) */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  margin: 0;
+}
+
+.hero p {
+  font-size: 1.8rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  margin-top: 10px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.hero .hero-btn {
+  padding: 10px 25px;
+  background-color: #6a4f36;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.3s ease;
+}
+
+.hero .hero-btn:hover {
+  background-color: #8c6a51;
+}
+
+/* Scroll Animation */
+section,
+.split-section,
+.idea-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* About Section */
+section {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #022922;
+}
+
+p {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-family: "Poppins", sans-serif;
+  color: #555;
+}
+
+/* Split Section Layout */
+.split-section {
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  background-color: #faf5ef;
+}
+
+.split-section .section-image,
+.split-section .section-content {
+  width: 50%;
+}
+
+.split-section .section-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split-section .section-content {
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(to left, #f2ede4, #fafaf5);
+  color: #6a4f36;
+  text-align: center;
+}
+
+.split-section .section-content h3 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.split-section .section-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.split-section .section-content button {
+  padding: 10px 20px;
+  background-color: #6a4f36;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.split-section .section-content button:hover {
+  background-color: #8c6a51;
+}
+
+/* Idea Section */
+.idea-section {
+  background-color: #fff4e5;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.idea-section h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.idea-section p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.idea-section .split-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.idea-section .section-content {
+  width: 48%;
+}
+
+/* Footer */
+footer {
+  background-color: #022922;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Carousel Styles */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+button {
+  position: absolute;
+  top: 50%;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 2rem;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  transform: translateY(-50%);
+}
+
+button.prev {
+  left: 10px;
+}
+
+button.next {
+  right: 10px;
+}
+
+/* Buttons (for the hero buttons container) */
+.buttons .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 10px;
+  background: #ffffff6d;
+  color: white;
+  text-decoration: none;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.buttons .btn:hover {
+  background: #218838;
+}
+
+.buttons .btn .icon-display {
+  position: absolute;
+  top: -27px;
+  left: 95%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.buttons .btn:hover .icon-display {
+  opacity: 1;
+  transform: translate(-50%, -10px);
+}
+
+.buttons .btn .icon-display img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Responsive Styles for Non-Hero Sections */
+
+/* For screens up to 1024px */
+@media (max-width: 1024px) {
+  /* Stack the split-section content vertically */
+  .split-section {
+    flex-direction: column;
+  }
+  .split-section .section-image,
+  .split-section .section-content {
+    width: 100%;
+  }
+  .split-section .section-content {
+    padding: 40px;
+  }
+  
+  /* In the idea section, stack split items vertically */
+  .idea-section .split-section {
+    flex-direction: column;
+  }
+  .idea-section .section-content {
+    width: 100%;
+  }
+  
+  /* Reduce overall section padding */
+  section {
+    padding: 60px 5%;
+  }
+}
+
+/* For screens up to 768px */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 2.5rem;
+  }
+  p {
+    font-size: 1rem;
+  }
+  .split-section .section-content {
+    padding: 30px;
+  }
+  .idea-section h2 {
+    font-size: 2.5rem;
+  }
+  .idea-section p {
+    font-size: 1rem;
+  }
+}
+
+/* For screens up to 480px */
+@media (max-width: 480px) {
+  h2 {
+    font-size: 2rem;
+  }
+  p {
+    font-size: 0.9rem;
+  }
+  .split-section .section-content {
+    padding: 20px;
+  }
+  .idea-section {
+    padding: 40px 5%;
+  }
+  button {
+    font-size: 1.5rem;
+    padding: 8px;
+  }
+  /* Adjust the buttons in the hero buttons container */
+  .buttons .btn {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+  .buttons .btn .icon-display {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Hero Header */
+.hero-header {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.hero-link {
+  color: white;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+}
+
+.hero-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Hero Section (video background) */
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(15%);
+}
+
+      /* Switch */
+.switch {
+  --input-focus: #50C878;
+  --font-color: #323232;
+  --font-color-sub: #666;
+  --bg-color: #fff;
+  --bg-color-alt: #022922;
+  --main-color: #022922;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  width: 50px;
+  height: 20px;
+}
+
+.toggle {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+      
+      a{
+        text-decoration:none;
+        color:#50C878;
+      }
+
+.slider {
+  box-sizing: border-box;
+  border-radius: 5px;
+  border: 2px solid var(--main-color);
+  box-shadow: 4px 4px var(--main-color);
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-color);
+  transition: 0.3s;
+}
+
+.slider:before {
+  box-sizing: border-box;
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  left: -2px;
+  bottom: 2px;
+  background-color: var(--bg-color);
+  box-shadow: 0 3px 0 var(--main-color);
+  transition: 0.3s;
+}
+
+.toggle:checked + .slider {
+  background-color: var(--input-focus);
+}
+
+.toggle:checked + .slider:before {
+  transform: translateX(30px);
+}
+
+      
+
+    </style>
+  </head>
+  <body>
+    <header></header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <!-- Video Background -->
+      <video autoplay muted loop>
+        <source
+          src="2711092-sd_960_540_24fps.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+
+      <header class="hero-header">
+        <a href="#idea-section" class="hero-link">About</a>
+        <a href="#split-section-2" class="hero-link">Vision</a>
+        <a href="#split-section-3" class="hero-link">Our Idea</a>
+       
+        <label class="switch">
+          <input class="toggle" type="checkbox" />
+          <span class="slider"></span>
+          <span class="card-side"></span>
+          <h6>Music</h6>
+        </label>
+        <!-- Hidden audio element -->
+        <audio
+          id="my-audio"
+          src="jazz-lounge-elevator-music-332339.mp3"
+          preload="auto"
+        ></audio>
+      </header>
+
+      <h1>Juzuoor</h1>
+      <p>Authenticity In Every Bite.</p>
+      <br />
+      
+      
+      
+
+      
+        
+        </a>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="idea-section">
+      <h2>Our Story</h2>
+      <p>
+        Our dates symbolize tradition, quality, and excellence. At Juzuoor, we
+        ensure every date is cultivated with care, bringing nature's finest gift
+        directly to you.
+      </p>
+    </section>
+
+    <!-- Split Section 1 -->
+    <div id="split-section-1" class="split-section">
+      <div class="section-image">
+        <img
+          src="image.png"
+          alt="Date Harvest"
+        />
+      </div>
+      <div class="section-content">
+        <h3>What is Our Story ..?</h3>
+        <p>
+          Our story is like every story in history, yet it differs in vision,
+          ambition, and purpose.
+        </p>
+      </div>
+    </div>
+
+    <!-- Split Section 2 -->
+    <div id="split-section-2" class="split-section">
+      <div class="section-content">
+        <h3>Vision</h3>
+        <p>
+          Based in Egypt, the land of the Nile, our vision extends beyond its
+          borders to every place destined to be a land of palms.
+        </p>
+      </div>
+      <div class="section-image">
+        <img
+          src="bunch-of-dates.webp"
+          alt="Premium Quality"
+        />
+      </div>
+    </div>
+
+    <!-- Split Section 3: Process with Carousel -->
+    <div id="split-section-3" class="split-section">
+      <div class="section-image carousel-container">
+        <div class="carousel">
+          <div class="carousel-slide">
+            <img
+              src="360_F_458548209_vYkHzPCcYYfiKUdmSmZ6mIW5Xm9JaDkI.webp"
+              alt="Date Harvest"
+            />
+          </div>
+          <div class="carousel-slide">
+            <img
+              src="ssss.png"
+              alt="Premium Quality"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="section-content">
+        <h3>What is our idea ..</h3>
+        <p>
+          The hardest ideas are those that engage with what people are
+          accustomed to and what they expect for the future. And that’s where
+          the beauty of our idea lies.
+        </p>
+      </div>
+    </div>
+      
+
+
+  <!-- Repeat for other products (Product 2, Product 3) -->
+  <!-- Make sure to update the image src, alt text, brand name, description, and nutrition details accordingly -->
+
+
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2024 Juzuoor | Authenticity In Every Bite.</p>
+      <a href="https://www.instagram.com/temo.exe_/?__pwa=1#">Made By Motaem</a>
+      
+    </footer>
+
+    <!-- Intersection Observer Script -->
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          } else {
+            entry.target.classList.remove("show");
+          }
+        });
+      });
+
+      const carouselItems = document.querySelectorAll(".carousel_item");
+      let i = 1;
+
+      setInterval(() => {
+        // Accessing all the carousel items
+        Array.from(carouselItems).forEach((item, index) => {
+          if (i < carouselItems.length) {
+            item.style.transform = `translateX(-${i * 100}%)`;
+          }
+        });
+
+        if (i < carouselItems.length) {
+          i++;
+        } else {
+          i = 0;
+        }
+      }, 2000);
+
+      const sections = document.querySelectorAll(
+        "section, .split-section, .idea-section"
+      );
+      sections.forEach((section) => observer.observe(section));
+
+      let slideIndex = 0;
+
+      function moveSlide(direction) {
+        const slides = document.querySelectorAll(".carousel-slide");
+        slideIndex = (slideIndex + direction + slides.length) % slides.length;
+        const carousel = document.querySelector(".carousel");
+        carousel.style.transform = `translateX(-${slideIndex * 100}%)`;
+      }
+
+      // Auto move carousel
+      setInterval(() => {
+        moveSlide(1); // Moves to the next slide every 2 seconds
+      }, 2000);
+
+      const toggle = document.querySelector(".toggle");
+      const audio = document.getElementById("my-audio");
+
+      toggle.addEventListener("change", function () {
+        if (toggle.checked) {
+          audio.play(); // Play the music when the toggle is on
+        } else {
+          audio.pause(); // Pause the music when the toggle is off
+        }
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        const hero = document.querySelector(".hero");
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+
+        // Move the background position based on mouse position
+        hero.style.backgroundPosition = `${x}% ${y}%`;
+      });
+
+      console.log("Made by Motaem");
+    </script>
+  </body>
+</html>
